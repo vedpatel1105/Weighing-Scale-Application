@@ -1,0 +1,1 @@
+docker build --platform=linux/arm64 -f Dockerfile.arm64 -t preveda-arm64 .

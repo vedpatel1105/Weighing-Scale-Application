@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Serial USB Converters -->
+    <!-- FTDI FT232 -->
+    <usb-device vendor-id="1027" product-id="24577" />
+    <!-- FTDI FT231X -->
+    <usb-device vendor-id="1027" product-id="24597" />
+    <!-- CH340 -->
+    <usb-device vendor-id="6790" product-id="29987" />
+    <!-- CP2102 -->
+    <usb-device vendor-id="4292" product-id="60000" />
+    <!-- PL2303 -->
+    <usb-device vendor-id="1659" product-id="8963" />
+    <!-- Original hardcoded value -->
+    <usb-device vendor-id="1028" product-id="24597" />
+    
+    <!-- Printer Manufacturers -->
+    <!-- Canon -->
+    <usb-device vendor-id="1193" />
+    <!-- HP -->
+    <usb-device vendor-id="1008" />
+    <!-- Epson -->
+    <usb-device vendor-id="1208" />
+    <!-- Brother -->
+    <usb-device vendor-id="1273" />
+    <!-- Zebra -->
+    <usb-device vendor-id="2655" />
+    <!-- Star Micronics -->
+    <usb-device vendor-id="1305" />
+    <!-- Citizen -->
+    <usb-device vendor-id="7358" />
+    <!-- Bixolon -->
+    <usb-device vendor-id="1049" />
+    <!-- Seiko -->
+    <usb-device vendor-id="2956" />
+    <!-- TSC -->
+    <usb-device vendor-id="4611" />
+    
+    <!-- Generic USB Serial and Thermal Printer Chips -->
+    <usb-device vendor-id="1155" />  <!-- STMicroelectronics -->
+    <usb-device vendor-id="6790" />  <!-- QinHeng Electronics -->
+    <usb-device vendor-id="4292" />  <!-- Silicon Labs -->
+    <usb-device vendor-id="1027" />  <!-- FTDI -->
+    <usb-device vendor-id="1659" />  <!-- Prolific -->
+    <usb-device vendor-id="1234" />  <!-- Brian Kernighan -->
+    
+    <!-- Allow any USB device (fallback) -->
+    <!-- Note: This is permissive but required for unknown printer brands -->
+    <usb-device class="7" />         <!-- USB Printer Class -->
+    <usb-device class="255" />       <!-- Vendor Specific Class -->
+</resources>

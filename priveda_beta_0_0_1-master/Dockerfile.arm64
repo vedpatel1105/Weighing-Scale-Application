@@ -1,0 +1,26 @@
+# 1. Use an official Ubuntu ARM64 image that works under QEMU
+FROM arm64v8/ubuntu:24.04
+
+# 2. Install Flutter build dependencies
+RUN apt-get update && apt-get install -y \
+    clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev \
+    curl unzip git xz-utils \
+  && rm -rf /var/lib/apt/lists/*
+
+# 3. Install Flutter SDK
+RUN curl -L https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_*.tar.xz \
+    | tar -xJ -C /opt
+ENV PATH="/opt/flutter/bin:/opt/flutter/bin/cache/dart-sdk/bin:${PATH}"
+
+# 4. Enable Linux desktop support
+RUN flutter config --enable-linux-desktop
+
+# 5. Copy your project into the container
+WORKDIR /src
+COPY . /src
+
+# 6. Get dependencies and build for ARM64
+RUN flutter pub get \
+  && flutter build linux --release --target-platform=linux-arm64
+
+# 7. The output bundle will live at /src/build/linux/arm64/release/bundle
